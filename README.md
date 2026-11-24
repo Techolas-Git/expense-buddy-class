@@ -2,7 +2,7 @@
 
 A small command-line app that helps students in Kochi keep track of where their money goes.
 
-Python 3.10 or newer, built-in libraries only.
+Python 3.10 or newer. The app uses built-in libraries only; the tests need `pytest` (see `requirements.txt`).
 
 ## Run it
 
@@ -22,12 +22,25 @@ expense-buddy/
 ├── storage.py       load and save data/expenses.json
 ├── expenses.py      asking the user for a new expense
 ├── reports.py       list, totals and top
-└── data/
-    └── expenses.json
+├── data/
+│   └── expenses.json
+└── tests/
+    └── test_reports.py
 ```
 
-## Known issues (reported by users)
+## Run the tests
 
-1. **"The list is missing my first expense."** Reported by Anjali: `list` says 7 expenses but shows only 6.
-2. **"`totals` crashes."** Reported by Arjun: it stops with an error every time.
-3. **"After I add an expense, things break."** Reported by Meera: after `add`, `totals` and `top` stop working.
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest -v
+```
+
+## Contributing
+
+Read `CONTRIBUTING.md`, use the pull request template, and review with `CODE_REVIEW_CHECKLIST.md`.
+
+## Fixed in F1.11–F1.15
+
+The three issues users reported in F1.10 (missing first expense, `totals` crash, broken data after `add`) are fixed and covered by tests.
