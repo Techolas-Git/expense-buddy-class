@@ -3,8 +3,7 @@
 
 def list_expenses(data):
     print(f"{len(data)} expenses")
-    for i in range(1, len(data)):
-        e = data[i]
+    for i, e in enumerate(data, start=1):
         print(f"{i:>2}. {e['date']}  {e['item']:<26} ₹{e['amount']:>9.2f}")
 
 
@@ -12,7 +11,7 @@ def totals_by_category(data):
     """Return a dictionary: category -> total amount."""
     totals = {}
     for e in data:
-        totals[e["category"]] = totals[e["category"]] + e["amount"]
+        totals[e["category"]] = totals.get(e["category"], 0) + e["amount"]
     return totals
 
 

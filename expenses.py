@@ -10,5 +10,5 @@ def ask_for_expense():
     category = input(f"Category {CATEGORIES}: ").strip().lower()
     if category not in CATEGORIES:
         category = "other"
-    amount = input("Amount (₹): ").strip()
+    amount = float(input("Amount (₹): ").strip())
     return {"date": date, "item": item, "category": category, "amount": amount}
