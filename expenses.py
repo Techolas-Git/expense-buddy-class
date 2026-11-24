@@ -1,6 +1,6 @@
 """Asking the user for a new expense."""
 
-CATEGORIES = ["food", "travel", "rent", "phone", "study", "other"]
+CATEGORIES = ["food", "travel", "rent", "phone", "study", "shopping", "other"]
 
 
 def ask_for_expense():
